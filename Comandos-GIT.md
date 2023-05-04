@@ -1,10 +1,12 @@
 ## INICIANDO UM REPOSITÓRIO
 
 Configurar um nome de usuário e um email para registrar quem está fazendo as alterações:
+
    $ git config –global user.name “Fulano”
    $ git config –global user.email “usuario@email.com”
 
 Para consultar
+
    $ git config –global user.name
    $ git config –global user.email
 
