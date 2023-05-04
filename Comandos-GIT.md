@@ -1,3 +1,5 @@
+## INICIANDO UM REPOSITÓRIO
+
 Configurar um nome de usuário e um email para registrar quem está fazendo as alterações:
    $ git config –global user.name “Fulano”
    $ git config –global user.email “usuario@email.com”
@@ -14,7 +16,7 @@ Ou para todos parametros:
 Criar um repositório( Em pasta que possui algum conteúdo ou para um novo projeto):
    $ git init
 
-Para copiar um projeto existente utilize "git clone"
+Para copiar um projeto existente utilize "git clone" (seção abaixo)
 
 A pasta “.git” criada na raiz do diretório possui arquivos de configurações do git.
 
@@ -26,7 +28,7 @@ Adicionar um ou mais arquivos ao repositório (ao repositório e não a pasta)
 Após adicionar o arquivo é necessário fazer o "commit" das alteração
    $ git commit -m “Mensagem do Commit”
 
-Utilize a mensagem pensando em rastrear esse commit no futuro. Não é necessário incluir a data pois o Git já grava essa informaçãop por padrão
+Utilize a mensagem pensando em rastrear esse commit no futuro. Não é necessário incluir a data pois o Git já grava essa informação por padrão
 
 É possivel verificar o histórico de atualizações com o comando:
    $ git log
@@ -45,73 +47,49 @@ Usando commits anteriores – voltando o conteúdo do arquivo do commits (Muito 
 Para retornarmos para a Branch printcipal realizamos o seguinte comando.
    $ git checkout main
 
-
-
-   Desfazer alterações em arquivos antes mesmo de ter feito commit ou seja,
-   retorná-lo ao estado original:
+Desfazer alterações em arquivos antes mesmo de ter feito commit ou seja, retorná-lo ao estado original:
    $ git checkout
 
-   Desfazer alterações em todos os arquivos modificados(só funciona para
-   arquivos mapeado pelo git):
+Desfazer alterações em todos os arquivos modificados(só funciona para arquivos mapeado pelo git):
    $ git reset –hard
 
-   Para apagar arquivos que não estão rastreados pelo GIT:
-   consulta os arquivos: $ git clean -n
-   Apagando os arquivos: $ git clean -f
-   Selecionando arquivo que quer apagar: $ git clean -i
+Para apagar arquivos que não estão rastreados pelo GIT:
+> Consulta os arquivos: $ git clean -n
+> Apagando os arquivos: $ git clean -f
+> Selecionando arquivo que quer apagar: $ git clean -i
 
-   Ignorando arquivos para não serem rastreado pelo GIT (Log,dll,etc):
-   Criar um arquivo chamado “.gitignore”, dentro do arquivo colocar os
-   arquivos ou pastas que não quer que o GIT rastreie.
-   Ex: *.exe
-   *.log
-   *.java
+Ignorando arquivos para não serem rastreado pelo GIT (Log,dll,etc):
+Criar um arquivo chamado “.gitignore”, dentro do arquivo colocar os arquivos ou pastas que não quer que o GIT rastreie.
+Ex: *.exe
+    *.log
+    *.java
 
-   Caso o arquivo já esteja sendo rastreado e deseja ignorá-lo.
+*É possível utilizar expressões regulares básicas no gitignore
 
-   Remove todos os arquivos do rastreamento:
+Remove todos os arquivos do rastreamento:
    $ git rm -r –cached .
-   $ git commit -m “Arrumando arquivos que não devem ser versionados”
+   $ git commit -m “Arquivos que não devem ser versionados”
 
-   CLONANDO PROJETOS/REPOSITORIOS
+## CLONANDO PROJETOS/REPOSITORIOS
 
- Criar uma pasta, acessá-la com cd. Execudar comando "git clone <url/path>" - todo o repositório, inclusive as Branch serão baixadas.
+Clone cria uma nova pasta (não é necessário criar uma nova pasta) por padrão ele utiliza o como nome da nova pasta o nome do repositório.
+Esse comando baixa todo o repositório, inclusive as Branch (se houver) serão baixadas.
 
-   Exemplo $ git clone /home/usuario/Documents/Cursos/Git/projetos/
+$ git clone https://github.com/ecf-segundo/doc.git
 
- Com o comando "git log" podemos ver que além dos arquivos foi clonado todo o histórico do projeto.
+* Com o comando "git log" podemos ver que além dos arquivos foi clonado todo o histórico do projeto.
 
-   FALANDO DO GITHUB
-   https://github.com
-   Possível criar conta free, porém os repositórios criados na conta free
-   serão públicos.
+## PUSH & PULL
 
-   Após criar uma conta no GitHub crie um novo Repositório git.
-   pegue a url desse novo repositório e baixe-o em seu computador:
-   $ git clone https://github.com/guilherme-ac/cursogitguilherme.git
-
-   Acesse a pasta de o comando “git status” e veja que está na Banch main.
-   Crie um arquivo “touch teste”.
-   Ratreio o arquivo: $ git add teste.txt
-   Comita a anteração: $ git commit -m “Versionamento inicial”
-
-   Para enviar as alterações para o Servidor usamos o “git push”. Toda a
-   configuração do push está em .git/config
+Para enviar as alterações para o Servidor usamos o “git push”. Toda a configuração do push está em .git/config
    $ git push
+Ex:$ git push origin main
 
-   Obs: $ git push origin main
+Acesse o arquivo no servidor github para ver que o arquivo foi incluído no repositório.
 
-   Acesse o arquivo no servidor github para ver que o arquvo já está lá.
-   No servidor github faça uma alteração do arquivo e dê o commit.
+Se a alteração for realizada no servidor github (ou de outra máquina que compartilha esse repositório) é necessário atualizar, "baixar" as alteraçãos:
 
-   Agora atualize o repositório local:
-   $ git pull
-
-     ----------------------------------------------------------------------
-
-   BITBUCKET – Repositórios privados com contas gratuítas
-
-     ----------------------------------------------------------------------
+   $ git pull origin main
 
 ## CONCEITOS DE BRANCH
 Branch Padrão (main ou master) é criada pelo GIT. Ela é a versão atual do que está sendo versionado.
@@ -128,119 +106,99 @@ Master >
                   ...
                 > DevN
 
-     ----------------------------------------------------------------------
 
-   Criando Branch
+Criando Branch
    $ git branch develop
 
-   Listar as Branch (O * mostra qual Branch estamos)
+Listar as Branch (O * mostra qual Branch estamos)
    $ git branch
 
-   Trocar de branch:
+Trocar de branch:
    $ git checkout develop
 
-   Criar e já usar a nova branch
+Criar e já usar a nova branch
    $ git checkout -b TASK-1
 
-   Faças algumas anterações nessa nova branch e depois tente subi-la para o
-   servidor github:
+Faças algumas anterações nessa nova branch e depois tente subi-la para o servidor github:
    $ git push
 
-   Vai informar que não existe essa bransh lá no servidor github. Use o
-   seguinte comando para enviar o repositório e já criar a branch:
+Se informar que não existe essa branch no servidor github, utilize o seguinte comando para enviar o repositório e já criar a branch:
    $ git push –set-upstream origin develop OU $ git push -u origin develop
 
-   Esse comando cria uma bransh com nome develop no servidor remoto. Poderia
-   usar qualquer nome, mas por organização costuma-se usar o mesmo. a branch
-   remota será mapeada com a branch local.
+Esse comando cria uma branch com nome develop no servidor remoto. Poderia usar qualquer nome, mas por organização costuma-se usar o mesmo.
 
-     ----------------------------------------------------------------------
+Caso tente trocar de Branch sem dar o “Commit” o git não vai permitir a troca de branch.
+Desfaça as alterações:
+   $ git reset –hard
+ou execute o commit:
+   $ git commit -a -m “A mensagem é importante”
 
-   Caso tente trocar de Branch sem dar o “Commit” o git não vai permitir a
-   troca de branch. Desfaça as alterações ou dê o Commit:
-   $ git reset –hard ou $ git commit -a -m “”
-
-     ----------------------------------------------------------------------
-
-   RENOMEANDO BRANCH LOCAL
-   Criando uma granch a partir da outra
+Renomeando um branch local
+> Pode ser criando um Branch a partir da outro
    $ git checkout -b super-funcionalidade
 
-   Estando na branch que quer renomear utilize o sequinte comando:
+> Alterar estando na branch que quer renomear:
    $ git branch -m super-func
 
-   Trocar o nome da branch estando em outra branch:
+> Ou ainda trocar o nome da branch estando em outra branch:
    $ git branch -m super-func super-funcionalidade
 
-   RENOMEANDO BRANCH REMOTA
-   Garanta que sua cópia estava fiel do servidor
-   $ git pull
+Renomear branch remota
+   Garanta que sua cópia estava fiel do servidor utilizando o $ git pull
 
  Renomei a branch local
-
      * $ git branch -m super-func Apaga a branch antiga no servidor
-       $ git push origin –delete super-funcionalidade Envia a branch
-       renomeada
+       $ git push origin –delete super-funcionalidade Envia a branch renomeada
        $ git push -u origin super-func
 
-     ----------------------------------------------------------------------
 
-   Diferença nos comando “git push origem ” e “git push -u origem “
-   Se utilizar o -u você já diz para o git criar a branch no servidor e
-   mapear à branch local
+Qual a diferença nos comando “git push origem ” e “git push -u origem “?
+Se utilizar o -u você já diz para o git criar a branch no servidor e mapear à branch local
 
-   Caso tenha feito o push sem a opção “-u”, na hora de baixar com o pull vai
-   dizer que sua branch não está rastreada.
+Caso tenha feito o push sem a opção “-u”, na hora de baixar com o pull vai dizer que sua branch não está rastreada.
 
-   Para baixar a branch em questão utilize:
-   Baixa os arquivos do servidor para a branch func1
+Para baixar a branch em questão utilize:
    $ git pull origin func1
 
-   Caso queira arrumar o rastreamento faça:
+Caso queira arrumar o rastreamento faça:
    $ git branch –set-upstream-to=origin/
 
-     ----------------------------------------------------------------------
 
-   CRIANDO BRANCH SIMULANDO 2 DESENVOLVEDORES
+## CRIANDO BRANCH SIMULANDO 2 DESENVOLVEDORES
 
-   O desenvolvedor 1 cria uma branch no repositório local e envia para o
-   servidor:
+O desenvolvedor 1 cria uma branch no repositório local e envia para o servidor:
    $ git branch task-1
    $ git push -u origin task-1 # envia a branch para o servidor
 
-   O desenvolvedor 2 cria uma branch em seu repositório local e tbm envia
-   para o servidor:
+O desenvolvedor 2 cria uma branch em seu repositório local e também envia para o servidor:
    $ git branch task-2
    $ git push -u origin task-2 # envia a branch para o servidor
 
-   Quando o desenvolvedor 1 for acessar a branch task-2 não vai conseguir
-   pois ainda não está em seu repositório local então deve-se fazer um git
-   pull para atualizar o repo local:
+Quando o desenvolvedor 1 for acessar a branch task-2 não vai conseguir pois ainda não está em seu repositório local então deve-se fazer:
    $ git pull
    $ git checkout task-2
 
-     ----------------------------------------------------------------------
 
-   MESCLANDO BRANCH na MASTER
+## MESCLANDO BRANCH na MAIN
 
-   Acesse a branch master e dê o comando merge passando a branch que quer
-   trazer pra master:
-   $ git checkout master
+Acesse a branch principal e dê o comando merge passando a branch que quer trazer pra main/master:
+   $ git checkout main
    $ git merge develop
 
-     ----------------------------------------------------------------------
-
-   Removendo uma branch do seu computador:
+Removendo uma branch do seu computador:
    $ git branch -d
 
-   Listar branch remotas:
+Listar branch remotas:
    $ git branch -r
 
-   Lista branch locais e remotas:
+Lista branch locais e remotas:
    $ git branch -a
 
    Recuperando do servidor a branch apagada:
    $ git branch
+
+
+
 
    Exemplo excluindo Branch locais:
    $ git checkout develop # saia da branch que vai deletar indo para outra.
